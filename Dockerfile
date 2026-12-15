@@ -8,7 +8,7 @@ FROM l7mp/stunnerd:$STUNNER_VERSION AS stunnerd
 ###########
 # BUILD
 # Download and compress external binaries
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 
 ARG STUNNER_VERSION
 ENV WEBSOCAT_VERSION=v1.14.2
@@ -37,7 +37,7 @@ RUN upx --best --lzma stunnerd
 
 ####
 # NET-DEBUG
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk add --no-cache \
     bash \
